@@ -30,7 +30,7 @@ export default function FacturaScreen({ navigation }) {
   const [search, setSearch] = useState("");
   const [error, setError] = useState("");
 
-  const API_URL = "http://10.33.125.19:5059/api/PedidosInfo"; 
+  const API_URL = "http://172.21.57.19:5059/api/PedidosInfo"; 
 
   const fetchFacturas = async () => {
     try {

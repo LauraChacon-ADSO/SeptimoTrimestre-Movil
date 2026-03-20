@@ -67,7 +67,7 @@ export default function RegistrarUsuario({ navigation }) {
 
   return (
     <View style={styles.container}>
-      {/* Header verde */}
+
       <View style={styles.headerBox}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
           <Ionicons name="arrow-back-outline" size={30} color="#fff" />
@@ -82,7 +82,6 @@ export default function RegistrarUsuario({ navigation }) {
       <TextInput style={styles.input} placeholder="Apellido" value={apellido} onChangeText={setApellido} />
       <TextInput style={styles.input} placeholder="Documento" value={documento} onChangeText={setDocumento} />
 
-      {/* Tipo de documento */}
       <Text style={styles.label}>Tipo de documento</Text>
       <View style={styles.optionContainer}>
         <TouchableOpacity
@@ -117,7 +116,6 @@ export default function RegistrarUsuario({ navigation }) {
         onChangeText={setPassword}
       />
 
-      {/* Rol */}
       <Text style={styles.label}>Rol</Text>
       <View style={styles.optionContainer}>
         <TouchableOpacity

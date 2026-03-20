@@ -1,4 +1,3 @@
-// LoginScreen.js
 import React, { useState } from "react";
 import {
   View,
@@ -30,7 +29,6 @@ export default function LoginScreen({ navigation }) {
     try {
       setLoading(true);
 
-      // Realizar la solicitud de login
       const res = await api.post("/auth/login", {
         documento: documento.trim(),
         password: password.trim(),
@@ -39,7 +37,6 @@ export default function LoginScreen({ navigation }) {
 
       console.log("API Respuesta:", res.data);
 
-      // 📌 Tu API devuelve directamente estos campos
       const { token, rol, nombre, documento: docApi } = res.data;
 
       if (!token) {
@@ -50,14 +47,12 @@ export default function LoginScreen({ navigation }) {
       const rolNormalizado = rol?.toLowerCase();
       console.log("Rol recibido:", rolNormalizado);
 
-      // Guardar token y usuario en AsyncStorage
       await AsyncStorage.setItem("token", token);
       await AsyncStorage.setItem(
         "usuario",
         JSON.stringify({ nombre, documento: docApi, rol: rolNormalizado })
       );
 
-      // Navegar según el rol
       if (rolNormalizado === "admin") {
         navigation.replace("AdminHome");
       } else if (rolNormalizado === "vendedor") {
@@ -82,7 +77,7 @@ export default function LoginScreen({ navigation }) {
 
       <View style={styles.card}>
         <Image
-          source={require("../assets/icon.png")}
+          source={require("../assets/inventario.png")}
           style={styles.logo}
           resizeMode="contain"
         />

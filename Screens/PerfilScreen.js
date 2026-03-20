@@ -36,12 +36,11 @@ export default function PerfilScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
-      {/* Botón de retroceso */}
+
       <TouchableOpacity style={styles.backButton} onPress={handleBack}>
         <Ionicons name="arrow-back-circle" size={32} color="#4ead00" />
       </TouchableOpacity>
 
-      {/* Ícono de perfil */}
       <Ionicons name="person-circle-outline" size={100} color="#004AAD" />
 
       <Text style={styles.header}>Perfil de Usuario</Text>

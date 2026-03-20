@@ -63,7 +63,6 @@ export default function EditarUsuarioScreen({ route, navigation }) {
 
   return (
     <View style={styles.container}>
-      {/* Header verde */}
       <View style={styles.headerBox}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
           <Ionicons name="arrow-back-outline" size={30} color="#fff" />
@@ -78,7 +77,6 @@ export default function EditarUsuarioScreen({ route, navigation }) {
       <TextInput style={styles.input} value={apellido} onChangeText={setApellido} placeholder="Apellido" />
       <TextInput style={styles.input} value={correo} onChangeText={setCorreo} placeholder="Correo" />
 
-      {/* Tipo de documento */}
       <Text style={styles.label}>Tipo de documento</Text>
       <View style={styles.optionContainer}>
         <TouchableOpacity
@@ -98,7 +96,6 @@ export default function EditarUsuarioScreen({ route, navigation }) {
         </TouchableOpacity>
       </View>
 
-      {/* Rol */}
       <Text style={styles.label}>Rol</Text>
       <View style={styles.optionContainer}>
         <TouchableOpacity

@@ -1,6 +1,6 @@
 import { NavigationContainer } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack";
-import { Provider as PaperProvider } from "react-native-paper"; // importamos la ventana desplazable
+import { Provider as PaperProvider } from "react-native-paper"; 
 
 import LoginScreen from "./Screens/LoginScreen";
 import AdminHomeScreen from "./Screens/AdminHomeScreen";

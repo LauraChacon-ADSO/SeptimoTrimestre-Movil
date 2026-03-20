@@ -31,7 +31,7 @@ export default function ClientesFormScreens({ navigation, route }) {
   const [correoCliente, setCorreo] = useState("");
   const [telefonoCliente, setTelefono] = useState("");
 
-  const API_URL = "http://localhost:5059/api/clientes";
+  const API_URL = "http://172.20.10.10:5059/api/clientes";
 
   useEffect(() => {
     if (clienteEditar) {
@@ -42,7 +42,7 @@ export default function ClientesFormScreens({ navigation, route }) {
       setCorreo(clienteEditar.correoCliente);
       setTelefono(clienteEditar.telefonoCliente);
     }
-  }, []);
+  }, [clienteEditar]);
 
   const guardar = async () => {
     if (!documentoCliente || !nombreCliente) {
@@ -104,12 +104,19 @@ export default function ClientesFormScreens({ navigation, route }) {
 
   
       <Text style={styles.label}>Documento:</Text>
-      <TextInput
-        style={styles.input}
-        value={documentoCliente}
-        onChangeText={setDocumento}
-        keyboardType="numeric"
-      />
+
+      {clienteEditar ? (
+        <Text style={styles.textoDocumento}>
+          {documentoCliente}
+        </Text>
+      ) : (
+        <TextInput
+          style={styles.input}
+          value={documentoCliente}
+          onChangeText={setDocumento}
+          keyboardType="numeric"
+        />
+      )}
 
       <Text style={styles.label}>Tipo de Documento:</Text>
       <TextInput

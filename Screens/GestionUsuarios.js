@@ -25,7 +25,7 @@ export default function GestionUsuarios({ navigation, route }) {
     });
 
   const [usuarios, setUsuarios] = useState([]);
-  const [search, setSearch] = useState(""); // estado para buscar
+  const [search, setSearch] = useState(""); 
 
   const cargarUsuarios = async () => {
     try {
@@ -80,7 +80,6 @@ export default function GestionUsuarios({ navigation, route }) {
     );
   };
 
-  // Filtro para la busqueda de usuarios
   const filteredUsuarios = usuarios.filter((u) =>
     `${u.nombreUsuario} ${u.apellidoUsuario}`
       .toLowerCase()
@@ -144,7 +143,6 @@ export default function GestionUsuarios({ navigation, route }) {
 
   return (
     <View style={styles.container}>
-      {/* Header verde */}
       <View style={styles.headerBox}>
         <TouchableOpacity >
           <Ionicons name="people-outline" size={30} color="#fff" />
@@ -155,7 +153,6 @@ export default function GestionUsuarios({ navigation, route }) {
         <Ionicons name="people-outline" size={30} color="#fff" />
       </View>
 
-      {/* Barra para buscador */}
       <View style={styles.searchRow}>
         <Ionicons name="search" size={22} color="#004AAD" style={{ marginRight: 8 }} />
         <TextInput

@@ -44,7 +44,7 @@ export default function VendedorHomeScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
-      {/* Header fijo */}
+
       <View style={styles.header}>
         <Ionicons name="cart-outline" size={30} color="#fff" />
         <Text style={styles.titulo}>Sistema <Text style={styles.headerText}>REMI</Text></Text>
@@ -70,7 +70,7 @@ export default function VendedorHomeScreen({ navigation }) {
         </Menu>
       </View>
 
-      {/* Contenido scrollable */}
+
       <FlatList
         data={items}
         keyExtractor={(item, index) => index.toString()}

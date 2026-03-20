@@ -2,7 +2,7 @@ import axios from "axios";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const api = axios.create({
-  baseURL: "http://10.33.125.19:5059/api", 
+  baseURL: "http://172.20.10.10:5059/api", 
   timeout: 8000,
 });
 

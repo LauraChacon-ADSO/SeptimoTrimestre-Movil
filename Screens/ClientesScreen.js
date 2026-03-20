@@ -30,7 +30,7 @@ export default function ClientesScreens({ navigation }) {
   const [refreshing, setRefreshing] = useState(false);
   const [search, setSearch] = useState("");
 
-  const API_URL = "http://10.33.125.19:5059/api/clientes";
+  const API_URL = "http://172.20.10.10:5059/api/clientes";
 
   const fetchClientes = async () => {
     try {
@@ -51,35 +51,34 @@ export default function ClientesScreens({ navigation }) {
     }, [])
   );
 
-    const handleDelete = async (documento) => {
+  const handleDelete = async (documento) => {
 
-    console.log("Documento enviado al backend (bruto): >", documento, "<");
+      const documentoLimpio = String(documento).trim();
 
-    const documentoLimpio = String(documento)
-        .trim()
-        .replace(/[^0-9]/g, "");
-
-    console.log("Documento enviado al backend (limpio): >", documentoLimpio, "<");
-
-    if (!window.confirm("¿Seguro que deseas eliminar este cliente?")) return;
-
-    try {
-        await axios.delete(`http://10.33.125.19:5059/api/clientes/${documentoLimpio}`);
-        alert("Cliente eliminado correctamente");
-        fetchClientes();
-    } catch (error) {
-        console.error("Error al eliminar:", error);
-        alert("No se pudo eliminar este cliente.");
-    }
-    };
-
-    const handleBack = () => {
-      if (usuario?.rol === "admin") {
-        navigation.replace("AdminHome");
-      } else {
-        navigation.replace("VendedorHome");
-      }
-    };
+      Alert.alert(
+          "Confirmar",
+          "¿Seguro que deseas eliminar este cliente?",
+          [
+              {
+                  text: "Cancelar",
+                  style: "cancel"
+              },
+              {
+                  text: "Eliminar",
+                  onPress: async () => {
+                      try {
+                          await axios.delete(`http://172.20.10.10:5059/api/clientes/${documentoLimpio}`);
+                          Alert.alert("Éxito", "Cliente eliminado correctamente");
+                          fetchClientes();
+                      } catch (error) {
+                          console.error("Error al eliminar:", error);
+                          Alert.alert("Error", "No se pudo eliminar el cliente");
+                      }
+                  }
+              }
+          ]
+      );
+  };
 
 
   const filtered = Clientes.filter((item) =>
@@ -137,6 +136,7 @@ export default function ClientesScreens({ navigation }) {
         >
           <Text style={styles.clearButtonText}>Limpiar</Text>
         </TouchableOpacity>
+
       </View>
 
      

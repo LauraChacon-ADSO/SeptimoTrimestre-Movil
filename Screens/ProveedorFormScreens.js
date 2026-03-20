@@ -30,7 +30,7 @@ export default function ProveedorFormScreens({ navigation, route }) {
   const [correoProveedor, setCorreo] = useState("");
   const [telefonoProveedor, setTelefono] = useState("");
 
-  const API_URL = "http://10.33.125.19:5059/api/proveedores";
+  const API_URL = "http://172.20.10.10:5059/api/proveedores";
 
   useEffect(() => {
     if (proveedorEditar) {
