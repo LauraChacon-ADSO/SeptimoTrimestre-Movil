@@ -20,7 +20,7 @@ export default function RegistrarUsuario({ navigation }) {
   const [tipoDocumento, setTipoDocumento] = useState("CC");
   const [correo, setCorreo] = useState("");
   const [password, setPassword] = useState("");
-  const [codigoNivel, setCodigoNivel] = useState("2"); // 1 = Admin, 2 = Vendedor
+  const [codigoNivel, setCodigoNivel] = useState("2");
 
   const registrar = async () => {
     if (!nombre || !apellido || !documento || !correo || !password) {

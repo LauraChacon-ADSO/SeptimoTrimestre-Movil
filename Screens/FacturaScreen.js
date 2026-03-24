@@ -1,6 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useFocusEffect } from "@react-navigation/native";
-import axios from "axios";
 import { useCallback, useState } from "react";
 import {
   ActivityIndicator,
@@ -13,6 +12,8 @@ import {
   View,
 } from "react-native";
 import { useFonts } from "expo-font";
+import api from "../utils/api";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export default function FacturaScreen({ navigation }) {
   const [loaded] = useFonts({
@@ -30,13 +31,10 @@ export default function FacturaScreen({ navigation }) {
   const [search, setSearch] = useState("");
   const [error, setError] = useState("");
 
-  const API_URL = "http://172.21.57.19:5059/api/PedidosInfo"; 
-
   const fetchFacturas = async () => {
     try {
       setLoading(true);
-      const res = await axios.get(API_URL);
-
+      const res = await api.get("/pedidosinfo");
       if (Array.isArray(res.data)) {
         setFacturas(res.data);
       } else if (Array.isArray(res.data.data)) {
@@ -64,6 +62,22 @@ export default function FacturaScreen({ navigation }) {
     const text = search.toLowerCase();
     return item.documentoCliente?.toLowerCase().includes(text);
   });
+
+  const handleBack = async () => {
+    try {
+      const data = await AsyncStorage.getItem("usuario");
+      if (data) {
+        const usuario = JSON.parse(data);
+        if (usuario?.rol === "admin") {
+          navigation.replace("AdminHome");
+        } else {
+          navigation.replace("VendedorHome");
+        }
+      }
+    } catch (e) {
+      console.log("Error cargando usuario:", e);
+    }
+  };
 
   if (loading) {
     return (
@@ -95,8 +109,8 @@ export default function FacturaScreen({ navigation }) {
     <View style={styles.container}>
       
       <View style={styles.header}>
-        <TouchableOpacity style={styles.iconButton}>
-          <Ionicons name="receipt-outline" size={35} color="#fff" />
+        <TouchableOpacity style={styles.iconButton} onPress={handleBack}>
+          <Ionicons name="arrow-back-circle" size={32} color="#fff" />
         </TouchableOpacity>
 
         <Text style={styles.headerTitle}>Facturas</Text>

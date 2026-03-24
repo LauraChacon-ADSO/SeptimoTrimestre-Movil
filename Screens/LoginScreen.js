@@ -10,6 +10,7 @@ import {
   Platform,
   Image,
   ActivityIndicator,
+  ImageBackground, 
 } from "react-native";
 import PropTypes from "prop-types";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -69,51 +70,57 @@ export default function LoginScreen({ navigation }) {
   }
 
   return (
-    <KeyboardAvoidingView
-      style={styles.container}
-      behavior={Platform.OS === "ios" ? "padding" : undefined}
+    <ImageBackground
+      source={require("../assets/FondoLogin.jpeg")} // aca se llama la imagen del fondo
+      style={styles.background}
+      resizeMode="cover"
     >
-      <Text style={styles.welcome}>Bienvenido al Sistema REMI</Text>
+      <KeyboardAvoidingView
+        style={styles.container}
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
+      >
+        <Text style={styles.welcome}>Bienvenido al Sistema REMI</Text>
 
-      <View style={styles.card}>
-        <Image
-          source={require("../assets/inventario.png")}
-          style={styles.logo}
-          resizeMode="contain"
-        />
+        <View style={styles.card}>
+          <Image
+            source={require("../assets/inventario.png")}
+            style={styles.logo}
+            resizeMode="contain"
+          />
 
-        <Text style={styles.title}>Iniciar sesión</Text>
+          <Text style={styles.title}>Iniciar sesión</Text>
 
-        <TextInput
-          placeholder="Documento"
-          placeholderTextColor="#666"
-          value={documento}
-          onChangeText={setDocumento}
-          style={styles.input}
-        />
+          <TextInput
+            placeholder="Documento"
+            placeholderTextColor="#666"
+            value={documento}
+            onChangeText={setDocumento}
+            style={styles.input}
+          />
 
-        <TextInput
-          placeholder="Contraseña"
-          placeholderTextColor="#666"
-          value={password}
-          onChangeText={setPassword}
-          secureTextEntry
-          style={styles.input}
-        />
+          <TextInput
+            placeholder="Contraseña"
+            placeholderTextColor="#666"
+            value={password}
+            onChangeText={setPassword}
+            secureTextEntry
+            style={styles.input}
+          />
 
-        <TouchableOpacity
-          style={styles.button}
-          onPress={handleLogin}
-          disabled={loading}
-        >
-          {loading ? (
-            <ActivityIndicator color="#fff" />
-          ) : (
-            <Text style={styles.buttonText}>Entrar</Text>
-          )}
-        </TouchableOpacity>
-      </View>
-    </KeyboardAvoidingView>
+          <TouchableOpacity
+            style={styles.button}
+            onPress={handleLogin}
+            disabled={loading}
+          >
+            {loading ? (
+              <ActivityIndicator color="#fff" />
+            ) : (
+              <Text style={styles.buttonText}>Entrar</Text>
+            )}
+          </TouchableOpacity>
+        </View>
+      </KeyboardAvoidingView>
+    </ImageBackground>
   );
 }
 
@@ -124,32 +131,33 @@ LoginScreen.propTypes = {
 };
 
 const styles = StyleSheet.create({
+  background: {
+    flex: 1,
+  },
   container: {
     flex: 1,
-    backgroundColor: "#ffffffff",
     justifyContent: "center",
     alignItems: "center",
     padding: 20,
   },
   card: {
-  width: "100%",          
-  maxWidth: 420,          
-  backgroundColor: "#fffdfdff", 
-  borderRadius: 12,
-  padding: 24,           
-  elevation: 8,
-  shadowColor: "#000",
-  shadowOffset: { width: 0, height: 6 },
-  shadowOpacity: 0.25,
-  shadowRadius: 6,
-  borderWidth: 1,
-  borderColor: "#e0e0e0",
-  alignItems: "center",
-  justifyContent: "center",
-  marginHorizontal: 16,   
-  marginTop: 40,          
-},
-
+    width: "100%",
+    maxWidth: 420,
+    backgroundColor: "#ffffffcc", // ponemos un color semitransparente para que el fondo se vea mejor
+    borderRadius: 12,
+    padding: 24,
+    elevation: 8,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.25,
+    shadowRadius: 6,
+    borderWidth: 1,
+    borderColor: "#e0e0e0",
+    alignItems: "center",
+    justifyContent: "center",
+    marginHorizontal: 16,
+    marginTop: 40,
+  },
   logo: {
     width: 80,
     height: 80,

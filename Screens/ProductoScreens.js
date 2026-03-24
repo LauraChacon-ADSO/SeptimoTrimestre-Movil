@@ -1,6 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useFocusEffect } from "@react-navigation/native";
-import axios from "axios";
 import { useCallback, useState } from "react";
 import {
     ActivityIndicator,
@@ -13,6 +12,8 @@ import {
     View,
 } from "react-native";
 import { useFonts } from "expo-font";
+import api from "../utils/api";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export default function ProductoScreens({ navigation }) {
   const [loaded] = useFonts({
@@ -30,12 +31,11 @@ export default function ProductoScreens({ navigation }) {
   const [search, setSearch] = useState("");
   const [error, setError] = useState("");
 
- const API_URL = "http://172.20.10.10:5059/api/productos";
 
   const fetchProductos = async () => {
     try {
       setLoading(true);
-      const res = await axios.get(API_URL);
+      const res = await api.get("/productos");
       if (Array.isArray(res.data)) {
         setProductos(res.data);
       } else if (Array.isArray(res.data.data)) {
@@ -70,6 +70,22 @@ export default function ProductoScreens({ navigation }) {
     );
   });
 
+  const handleBack = async () => {
+    try {
+      const data = await AsyncStorage.getItem("usuario");
+      if (data) {
+        const usuario = JSON.parse(data);
+        if (usuario?.rol === "admin") {
+          navigation.replace("AdminHome");
+        } else {
+          navigation.replace("VendedorHome");
+        }
+      }
+    } catch (e) {
+      console.log("Error cargando usuario:", e);
+    }
+  };
+
   if (!loaded) {
     return (
       <View style={styles.center}>
@@ -101,8 +117,8 @@ export default function ProductoScreens({ navigation }) {
 
    
     <View style={styles.header}>
-      <TouchableOpacity style={styles.iconButton}>
-        <Ionicons name="cube-outline" size={35} color="#fff" />
+      <TouchableOpacity style={styles.iconButton} onPress={handleBack}>
+          <Ionicons name="arrow-back-circle" size={32} color="#fff" />
       </TouchableOpacity>
 
       <Text style={styles.headerTitle}>Productos</Text>

@@ -8,9 +8,9 @@ import {
   Alert,
   ScrollView,
 } from "react-native";
-import axios from "axios";
 import { Ionicons } from "@expo/vector-icons";
 import { useFonts } from "expo-font";
+import api from "../utils/api";
 
 export default function ClientesFormScreens({ navigation, route }) {
   const [loaded] = useFonts({
@@ -31,7 +31,6 @@ export default function ClientesFormScreens({ navigation, route }) {
   const [correoCliente, setCorreo] = useState("");
   const [telefonoCliente, setTelefono] = useState("");
 
-  const API_URL = "http://172.20.10.10:5059/api/clientes";
 
   useEffect(() => {
     if (clienteEditar) {
@@ -51,7 +50,7 @@ export default function ClientesFormScreens({ navigation, route }) {
 
     try {
       if (clienteEditar) {
-        await axios.put(`${API_URL}/${documentoCliente}`, {
+        await api.put(`/clientes/${documentoCliente}`, {
           documentoCliente,
           tipoDocumentoCliente,
           nombreCliente,
@@ -62,7 +61,7 @@ export default function ClientesFormScreens({ navigation, route }) {
         });
         Alert.alert("Cliente actualizado");
       } else {
-        await axios.post(API_URL, {
+        await api.post(`/clientes`, {
           documentoCliente,
           tipoDocumentoCliente,
           nombreCliente,

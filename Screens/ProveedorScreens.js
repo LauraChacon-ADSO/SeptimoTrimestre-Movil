@@ -14,6 +14,8 @@ import axios from "axios";
 import { Ionicons } from "@expo/vector-icons";
 import { useFocusEffect } from "@react-navigation/native";
 import { useFonts } from "expo-font";
+import api from "../utils/api";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export default function ProveedorScreens({ navigation }) {
   const [loaded] = useFonts({
@@ -30,12 +32,11 @@ export default function ProveedorScreens({ navigation }) {
   const [refreshing, setRefreshing] = useState(false);
   const [search, setSearch] = useState("");
 
-  const API_URL = "http://172.20.10.10:5059/api/proveedores";
 
   const fetchProveedores = async () => {
     try {
       setLoading(true);
-      const res = await axios.get(API_URL);
+      const res = await api.get("/proveedores");
       setProveedores(res.data);
     } catch (err) {
       console.log("Error:", err);
@@ -69,6 +70,22 @@ export default function ProveedorScreens({ navigation }) {
     );
   };
 
+  const handleBack = async () => {
+    try {
+      const data = await AsyncStorage.getItem("usuario");
+      if (data) {
+        const usuario = JSON.parse(data);
+        if (usuario?.rol === "admin") {
+          navigation.replace("AdminHome");
+        } else {
+          navigation.replace("VendedorHome");
+        }
+      }
+    } catch (e) {
+      console.log("Error cargando usuario:", e);
+    }
+  };
+
   const filtered = proveedores.filter((item) =>
     item.nombreProveedor?.toLowerCase().includes(search.toLowerCase())
   );
@@ -96,7 +113,9 @@ export default function ProveedorScreens({ navigation }) {
       
      
       <View style={styles.header}>
-        <Ionicons name="business-outline" size={28} color="#fff" />
+        <TouchableOpacity style={styles.iconButton} onPress={handleBack}>
+          <Ionicons name="arrow-back-circle" size={32} color="#fff" />
+        </TouchableOpacity>
         <Text style={styles.headerTitle}>Proveedores</Text>
         <Ionicons name="business-outline" size={28} color="#fff" />
       </View>

@@ -30,7 +30,7 @@ export default function ProductoDetalle({ route, navigation }) {
     
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.navigate("Productos")}>
-          <Ionicons name="arrow-back" size={28} color="#fff" />
+          <Ionicons name="arrow-back-circle" size={28} color="#fff" />
         </TouchableOpacity>
 
         <Text style={styles.headerTitle}>Detalle del Producto</Text>
@@ -46,12 +46,6 @@ export default function ProductoDetalle({ route, navigation }) {
 
         <Text style={styles.label}>Nombre:</Text>
         <Text style={styles.value}>{producto.nombreProducto}</Text>
-
-        <Text style={styles.label}>Entrada:</Text>
-        <Text style={styles.value}>{producto.entradaProducto}</Text>
-
-        <Text style={styles.label}>Salida:</Text>
-        <Text style={styles.value}>{producto.salidaProducto}</Text>
 
         <Text style={styles.label}>Marca:</Text>
         <Text style={styles.value}>{producto.marcaProducto}</Text>

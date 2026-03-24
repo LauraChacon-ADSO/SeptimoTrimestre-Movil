@@ -8,7 +8,6 @@ import {
   Alert,
   ScrollView,
 } from "react-native";
-import axios from "axios";
 import { Ionicons } from "@expo/vector-icons";
 import { useFonts } from "expo-font";
 
@@ -30,8 +29,6 @@ export default function ProveedorFormScreens({ navigation, route }) {
   const [correoProveedor, setCorreo] = useState("");
   const [telefonoProveedor, setTelefono] = useState("");
 
-  const API_URL = "http://172.20.10.10:5059/api/proveedores";
-
   useEffect(() => {
     if (proveedorEditar) {
       setDocumento(proveedorEditar.documentoProveedor);
@@ -49,7 +46,7 @@ export default function ProveedorFormScreens({ navigation, route }) {
 
     try {
       if (proveedorEditar) {
-        await axios.put(`${API_URL}/${documentoProveedor}`, {
+        await api.put(`/proveedores/${documentoProveedor}`, {
           documentoProveedor,
           tipoDocumentoProveedor,
           nombreProveedor,
@@ -58,7 +55,7 @@ export default function ProveedorFormScreens({ navigation, route }) {
         });
         Alert.alert("Proveedor actualizado");
       } else {
-        await axios.post(API_URL, {
+        await api.post(`/proveedores`, {
           documentoProveedor,
           tipoDocumentoProveedor,
           nombreProveedor,

@@ -29,7 +29,7 @@ export default function FacturaDetalle({ route, navigation }) {
       
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.navigate("Factura")}>
-          <Ionicons name="arrow-back" size={28} color="#fff" />
+          <Ionicons name="arrow-back-circle" size={28} color="#fff" />
         </TouchableOpacity>
 
         <Text style={styles.headerTitle}>Detalle de la Factura</Text>

@@ -144,8 +144,8 @@ export default function GestionUsuarios({ navigation, route }) {
   return (
     <View style={styles.container}>
       <View style={styles.headerBox}>
-        <TouchableOpacity >
-          <Ionicons name="people-outline" size={30} color="#fff" />
+        <TouchableOpacity onPress={() => navigation.navigate("AdminHome")}>
+            <Ionicons name="arrow-back-circle" size={28} color="#fff" />
         </TouchableOpacity>
 
         <Text style={styles.headerText}>Gestión de Usuarios</Text>
